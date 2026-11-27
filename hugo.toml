@@ -1,0 +1,7 @@
+baseURL = 'https://wanahakalugyonu.github.io/'
+languageCode = 'en-us'
+title = 'Fishing Tracker | ASE 230 Project 2'
+
+[params]
+  description = 'Fishing Trip & Catch Tracking REST API built with Laravel 13, Sanctum, MySQL, Docker, and NGINX.'
+

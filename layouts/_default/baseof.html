@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+
+  <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="{{ "" | relURL }}">Fishing Tracker</a>
+
+    <nav aria-label="Main navigation">
+      <a href="{{ "" | relURL }}">Home</a>
+      <a href="{{ "about/" | relURL }}">About</a>
+      <a href="{{ "projects/" | relURL }}">Projects</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  {{ block "main" . }}{{ end }}
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>ASE 230 Project 2 | Fishing Trip & Catch Tracking API</p>
+    <p>Built with Laravel, Docker, MySQL, and Hugo</p>
+  </div>
+</footer>
+
+</body>
+</html>

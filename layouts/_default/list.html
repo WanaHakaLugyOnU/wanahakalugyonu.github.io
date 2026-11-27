@@ -1,0 +1,22 @@
+{{ define "main" }}
+<article class="page">
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  {{ if .Pages }}
+  <section class="project-list">
+    <h2>Explore Documentation</h2>
+    <div class="cards">
+      {{ range .Pages.ByTitle }}
+      <a class="project-card" href="{{ .RelPermalink }}">
+        <h3>{{ .Title }}</h3>
+        <p>{{ .Description }}</p>
+        <span>Read documentation →</span>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

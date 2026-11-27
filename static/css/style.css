@@ -1,0 +1,160 @@
+:root {
+  --background: #f5f7f8;
+  --surface: #ffffff;
+  --text: #233240;
+  --accent: #087e8b;
+  --border: #dce4e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.7;
+}
+
+.container {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+
+.site-header {
+  background: #163b49;
+  padding: 18px 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  color: white;
+  font-size: 1.3rem;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main.container {
+  padding: 42px 0 70px;
+  min-height: 75vh;
+}
+
+.hero, .page {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 35px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1, h2, h3 {
+  color: #173f4e;
+}
+
+a {
+  color: #087e8b;
+}
+
+.content {
+  overflow-wrap: anywhere;
+}
+
+.content pre {
+  background: #142938;
+  color: #e5f5fb;
+  padding: 18px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.content code {
+  font-family: Consolas, monospace;
+}
+
+.content table {
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+  margin: 20px 0;
+}
+
+.content th, .content td {
+  border: 1px solid var(--border);
+  padding: 10px;
+  text-align: left;
+}
+
+.content th {
+  background: #e9f3f5;
+}
+
+.content img {
+  max-width: 100%;
+  height: auto;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.project-card {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.project-card:hover {
+  background: #f3fafb;
+}
+
+.site-footer {
+  background: #163b49;
+  color: white;
+  padding: 25px 0;
+}
+
+@media (max-width: 600px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav {
+    flex-wrap: wrap;
+  }
+
+  .hero, .page {
+    padding: 20px;
+  }
+}
