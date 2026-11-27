@@ -35,3 +35,7 @@ The application was successfully tested using:
 - A clean Laravel installation with a separate MySQL database
 
 All tests passed.
+
+## Deployment Verification
+
+This documentation website is automatically built and published using Hugo and GitHub Actions.
