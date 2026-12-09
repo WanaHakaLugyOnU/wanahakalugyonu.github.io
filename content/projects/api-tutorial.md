@@ -238,7 +238,16 @@ curl -i -X PUT http://localhost:8000/api/trips/3 \
 
 **Expected status:** 200 OK
 
-The API returns a successful update response. Retrieve the trip again with `GET /api/trips/3` to verify the updated values.
+**Example response:**
+
+```json
+{
+  "message": "Trip updated successfully",
+  "id": 3
+}
+```
+
+Retrieve the trip again with `GET /api/trips/3` to verify the updated values.
 
 A nonexistent trip returns **404 Not Found**.
 
@@ -322,7 +331,20 @@ curl -i http://localhost:8000/api/catches/1 \
 
 **Expected status:** 200 OK if catch ID `1` exists.
 
-The response contains the requested catch's ID, trip ID, species, weight, length, and notes.
+**Example response:**
+
+```json
+{
+  "id": 1,
+  "trip_id": 1,
+  "species": "Largemouth Bass",
+  "weight": 2.5,
+  "length": 16,
+  "notes": "Caught near the shoreline"
+}
+```
+
+This is an illustrative catch record; actual values depend on the database.
 
 A nonexistent catch returns **404 Not Found**.
 
@@ -347,7 +369,16 @@ curl -i -X POST http://localhost:8000/api/catches \
 
 **Expected status:** 201 Created
 
-The API returns a success response containing the ID assigned to the newly created catch.
+**Example response:**
+
+```json
+{
+  "message": "Catch created successfully",
+  "id": 4
+}
+```
+
+The generated ID may differ.
 
 The referenced trip must exist.
 
@@ -371,7 +402,16 @@ curl -i -X PUT http://localhost:8000/api/catches/4 \
 
 **Expected status:** 200 OK if catch ID `4` exists.
 
-The API updates the catch. The result can be verified with `GET /api/catches/4`.
+**Example response:**
+
+```json
+{
+  "message": "Catch updated successfully",
+  "id": 4
+}
+```
+
+The updated values can be verified with `GET /api/catches/4`.
 
 ### 10. DELETE /api/catches/{id}
 
@@ -385,6 +425,15 @@ curl -i -X DELETE http://localhost:8000/api/catches/4 \
 ```
 
 **Expected status:** 200 OK if catch ID `4` exists.
+
+**Example response:**
+
+```json
+{
+  "message": "Catch deleted successfully",
+  "id": 4
+}
+```
 
 After deleting the catch, it no longer appears in the catches collection.
 
