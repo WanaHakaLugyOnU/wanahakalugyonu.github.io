@@ -126,6 +126,13 @@ curl -i -H "Accept: application/json" \
 
 Expected HTTP status: **200 OK**. A clean database seeded by this project includes sample fishing trips at **East Fork Lake** and **Caesar Creek Lake**.
 
+### Docker and API Response Verification
+
+The following screenshot shows all three Docker containers running
+and the API successfully returning HTTP 200 OK with JSON fishing trip data.
+
+![Docker and API Response Verification](/images/docker-api-verification.png)
+
 ## Automated API Testing
 
 To run all shell-based API tests:
@@ -210,6 +217,27 @@ docker compose down -v
 | API routes return 404 | Confirm `api-src/routes/api.php` was copied and the API routes are registered in `laravel/bootstrap/app.php` |
 | Sanctum login fails because the token table is missing | Confirm the `personal_access_tokens` migration exists in `api-src/database/migrations/` and run the migrations |
 | Changes to source files do not appear | Rerun `bash setup.sh` to copy the permanent `api-src/` files into the generated Laravel application |
+
+## GitHub Actions Deployment Verification
+
+The Hugo documentation website is automatically built and published
+to GitHub Pages using GitHub Actions.
+
+The workflow successfully deployed the initial documentation and
+a subsequent homepage update.
+
+![Successful GitHub Actions Deployments](/images/github-actions-success.png)
+
+### Published Hugo Website
+
+The completed Fishing Tracker documentation website is available at:
+
+https://wanahakalugyonu.github.io/
+
+The screenshot shows the published homepage, including the
+Deployment Verification section added during the second deployment.
+
+![Published Fishing Tracker Website](/images/hugo-live-site.png)
 
 ## Related Documentation
 
